@@ -1,8 +1,13 @@
+// Schone URL: /index.html → /
+if (window.location.pathname === '/index.html') {
+  window.history.replaceState(null, '', '/');
+}
+
 // Logo component: laad op elke pagina hetzelfde TREmora-logo (symbool + tekst)
 (function loadLogo() {
   const logoLink = document.querySelector('.logo-link');
   if (!logoLink) return;
-  fetch('components/logo.html')
+  fetch('/components/logo.html')
     .then(function(r) { return r.ok ? r.text() : Promise.reject(new Error('Logo niet gevonden')); })
     .then(function(html) {
       logoLink.innerHTML = html.trim();
@@ -14,7 +19,7 @@
 (function loadFooter() {
   const container = document.getElementById('footer-container');
   if (!container) return;
-  fetch('components/footer.html')
+  fetch('/components/footer.html')
     .then(function(r) { return r.ok ? r.text() : Promise.reject(new Error('Footer niet gevonden')); })
     .then(function(html) {
       container.innerHTML = html.trim();
@@ -55,14 +60,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Active status: markeer huidige pagina in navigatie
+  // Active status: markeer huidige pagina in navigatie (paden zonder .html)
+  function normalizePath(pathname) {
+    if (pathname === '/index.html') return '/';
+    var p = pathname.replace(/\/$/, '') || '/';
+    return p;
+  }
   const navLinks = document.querySelectorAll('.nav-links a[href]');
-  const currentPath = window.location.pathname;
-  const currentPage = currentPath.split('/').pop() || 'index.html';
+  const currentNorm = normalizePath(window.location.pathname);
   navLinks.forEach(function(link) {
-    const href = link.getAttribute('href') || '';
-    const linkPage = href.split('/').pop();
-    if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+    const raw = link.getAttribute('href') || '';
+    if (raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('http')) return;
+    var u;
+    try {
+      u = new URL(raw, window.location.origin);
+    } catch (e) { return; }
+    if (normalizePath(u.pathname) === currentNorm) {
       link.classList.add('is-active');
     }
   });
@@ -75,19 +88,6 @@ document.addEventListener('DOMContentLoaded', function() {
       } else {
         header.classList.remove('scrolled');
       }
-    });
-  }
-
-  // Uitklapbare sessiedata (aanbod pagina)
-  const sessionDatesBtn = document.getElementById('session-dates-btn');
-  const sessionDatesList = document.getElementById('session-dates-list');
-  const sessionDatesWrap = document.querySelector('.session-dates-wrap');
-  if (sessionDatesBtn && sessionDatesList && sessionDatesWrap) {
-    sessionDatesBtn.addEventListener('click', function() {
-      const isOpen = sessionDatesWrap.classList.toggle('is-open');
-      sessionDatesBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      sessionDatesList.hidden = !isOpen;
-      sessionDatesBtn.textContent = isOpen ? 'Verberg informatie' : 'Meer informatie';
     });
   }
 
