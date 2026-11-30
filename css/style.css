@@ -1021,7 +1021,8 @@ button:focus-visible,
 }
 
 /* Medium (tablets) — tot 768px: navigatie en layout */
-@media (max-width: 768px) {
+/* Menu klapt in onder 1100px: zeven items passen daaronder niet op één rij */
+@media (max-width: 1099px) {
   .hamburger {
     display: flex;
   }
@@ -1092,7 +1093,9 @@ button:focus-visible,
     width: 100%;
     justify-content: center;
   }
+}
 
+@media (max-width: 768px) {
   .two-column {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1146,7 +1149,7 @@ button:focus-visible,
 }
 
 /* Large (desktop): dropdown toont links + CTA in één rij */
-@media (min-width: 769px) {
+@media (min-width: 1100px) {
   .nav-dropdown {
     display: flex;
   }
@@ -1336,4 +1339,139 @@ button:focus-visible,
 
 .review-body p:last-child {
   margin-bottom: 0;
+}
+
+/* ===== VERWIJZING VOOR ORGANISATIES ===== */
+.section-band {
+  padding-top: 2.5rem;
+  padding-bottom: 0;
+}
+
+.org-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  background: var(--blush-light);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+}
+
+.org-band--spaced {
+  margin-top: 3rem;
+}
+
+.org-band p {
+  flex: 1 1 16rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--text-dark);
+}
+
+/* ===== /organisaties/: stappen als rij kaarten ===== */
+.steps-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .steps-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .steps-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.step-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(61, 46, 39, 0.06);
+}
+
+.step-card-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--link-color);
+  margin-bottom: 1rem;
+}
+
+.step-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-card p {
+  margin: 0;
+  color: var(--text-medium);
+}
+
+.offer-card-title {
+  font-size: 1.75rem;
+  margin-bottom: 0;
+}
+
+.offer-card-title + .offer-features {
+  margin-top: 1.25rem;
+}
+
+/* Pakketblok: tekst links, kaart rechts, bovenaan uitgelijnd */
+.two-column--top {
+  align-items: start;
+}
+
+.group-note {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Uitgelichte ervaring */
+.quote-feature {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quote-feature blockquote {
+  margin: 0;
+}
+
+.quote-feature blockquote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.45;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.quote-feature figcaption {
+  margin-top: 1.5rem;
+  font-weight: 500;
+  color: var(--taupe-dark);
+}
+
+.quote-feature figcaption a {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+  font-size: 0.95rem;
 }
